@@ -72,6 +72,27 @@ html:not(.dark) #header-avatar-container{background:#e0f2fe!important}
 html:not(.dark) #yaya-splash{background:radial-gradient(ellipse at center,#e8f3ff 0%,#f8fbff 70%,#fff 100%)}
 </style>
   <meta name="google-site-verification" content="yiYPAgZE-huV8C8sBIvR7XCxwMpDD1c0wY2FhG--QYw" />
+<style>
+#overtime-success-toast{position:fixed;inset:0;z-index:10000000;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#overtime-success-toast.ot-show{opacity:1;visibility:visible}
+.ot-success-card{position:relative;overflow:hidden;width:min(100%,360px);padding:30px 24px 22px;text-align:center;border:1px solid #38bdf866;border-radius:28px;background:radial-gradient(circle at 50% 0%,#164e63 0%,#0f172a 58%,#020617 100%);box-shadow:0 25px 90px #020617bb,0 0 45px #0ea5e944;color:#fff;transform:translateY(24px) scale(.88);opacity:0}
+.ot-show .ot-success-card{animation:otCardPop .55s cubic-bezier(.2,.85,.25,1.2) forwards}
+.ot-success-icon{position:relative;display:flex;align-items:center;justify-content:center;width:82px;height:82px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(145deg,#34d399,#059669);color:#fff;font-size:34px;box-shadow:0 0 0 9px #10b98122,0 0 35px #10b98177;animation:otIconPulse 1.2s ease-in-out infinite alternate}
+.ot-success-icon span{position:absolute;right:-13px;top:-14px;font-size:25px;animation:otBolt .7s ease-in-out infinite alternate}
+.ot-success-title{font-size:25px;font-weight:900;color:#6ee7b7}
+.ot-success-subtitle{font-size:13px;color:#cbd5e1;margin-top:5px}
+.ot-success-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.ot-success-stats>div{padding:13px 8px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff0c}
+.ot-success-stats strong{display:block;font-size:19px;color:#7dd3fc;font-weight:900;direction:rtl}
+.ot-success-stats small{display:block;color:#94a3b8;font-size:11px;margin-top:4px}
+.ot-success-sparkles{color:#facc15;font-size:17px;letter-spacing:3px;margin-top:18px;animation:otSparkle .8s ease-in-out infinite alternate}
+@keyframes otCardPop{to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes otIconPulse{to{transform:scale(1.07);box-shadow:0 0 0 14px #10b98112,0 0 48px #10b98199}}
+@keyframes otBolt{to{transform:translateY(-5px) rotate(12deg)}}
+@keyframes otSparkle{to{opacity:.45;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.ot-show .ot-success-card,.ot-success-icon,.ot-success-icon span,.ot-success-sparkles{animation:none!important}.ot-success-card{transform:none;opacity:1}}
+</style>
+
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
 
@@ -1563,6 +1584,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $("overtime-hours").addEventListener("input", updateEntryPreview);
   $("overtime-rate").addEventListener("change", updateEntryPreview);
 
+  function showOvertimeSuccess(hours, type, multiplier) {
+    const { hourlyRate } = calculateRates();
+    const amount = hours * hourlyRate * multiplier;
+    let toast = document.getElementById("overtime-success-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "overtime-success-toast";
+      toast.innerHTML = `
+        <div class="ot-success-card" role="status" aria-live="polite">
+          <div class="ot-success-rays"></div>
+          <div class="ot-success-icon"><i class="fa-solid fa-check"></i><span>⚡</span></div>
+          <div class="ot-success-title">اتسجل بنجاح!</div>
+          <div class="ot-success-subtitle">شيفت أوفر جديد اتضاف لسجلك</div>
+          <div class="ot-success-stats">
+            <div><strong class="ot-success-hours"></strong><small>عدد الساعات</small></div>
+            <div><strong class="ot-success-amount"></strong><small>قيمة الأوفر</small></div>
+          </div>
+          <div class="ot-success-sparkles">✦　✧　✦　✧　✦</div>
+        </div>`;
+      document.body.appendChild(toast);
+    }
+    toast.querySelector(".ot-success-hours").textContent = hours + " ساعة";
+    toast.querySelector(".ot-success-amount").textContent = amount.toFixed(2) + " ج.م";
+    toast.classList.remove("ot-show");
+    void toast.offsetWidth;
+    toast.classList.add("ot-show");
+    clearTimeout(window.__otSuccessTimer);
+    window.__otSuccessTimer = setTimeout(() => toast.classList.remove("ot-show"), 2800);
+  }
+
   $("shift-form").addEventListener("submit", e => {
     e.preventDefault();
 
@@ -1595,6 +1646,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveState();
     renderSummaryAndTable();
+    showOvertimeSuccess(hours, $("shift-type").value, parseFloat($("overtime-rate").value) || 1.5);
 
     $("overtime-hours").value = "1";
     updateEntryPreview();
