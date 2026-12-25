@@ -2099,12 +2099,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
 /* Falling mini dollar bills */
 .money-rain-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998;contain:layout paint}
-.money-bill{position:absolute;top:-55px;width:48px;height:23px;border:1px solid rgba(31,91,73,.75);border-radius:3px;background:linear-gradient(135deg,#d9edcf 0%,#f5f3d5 48%,#b5d5b7 100%);box-shadow:0 3px 8px #0003;color:#245d4b;display:flex;align-items:center;justify-content:space-between;padding:2px 4px;font-family:Arial,sans-serif;font-weight:900;animation:moneyFall var(--fall-time) cubic-bezier(.2,.65,.45,1) forwards;will-change:transform,opacity}
+.money-bill{position:absolute;top:-68px;width:62px;height:30px;border:1px solid rgba(31,91,73,.75);border-radius:3px;background:linear-gradient(135deg,#d9edcf 0%,#f5f3d5 48%,#b5d5b7 100%);box-shadow:0 3px 8px #0003;color:#245d4b;display:flex;align-items:center;justify-content:space-between;padding:2px 4px;font-family:Arial,sans-serif;font-weight:900;animation:moneyFall var(--fall-time) cubic-bezier(.2,.65,.45,1) forwards;will-change:transform,opacity}
 .money-bill:before,.money-bill:after{content:"";position:absolute;inset:2px;border:1px solid rgba(36,93,75,.28);border-radius:2px}
-.money-bill:after{inset:6px 18px;border-radius:50%;background:rgba(255,255,255,.28)}
-.money-bill .money-value{font-size:10px;z-index:1;text-shadow:0 1px #fff8}
-.money-bill .money-label{font-size:5px;line-height:1.1;text-align:center;z-index:1}
-.money-bill .money-seal{font-size:8px;z-index:1}
+.money-bill:after{inset:8px 23px;border-radius:50%;background:rgba(255,255,255,.28)}
+.money-bill .money-value{font-size:13px;z-index:1;text-shadow:0 1px #fff8}
+.money-bill .money-label{font-size:6px;line-height:1.1;text-align:center;z-index:1}
+.money-bill .money-seal{font-size:10px;z-index:1}
 @keyframes moneyFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:1}35%{transform:translate3d(var(--drift),38vh,0) rotate(150deg)}70%{transform:translate3d(calc(var(--drift) * -.45),78vh,0) rotate(300deg)}100%{transform:translate3d(var(--drift),115vh,0) rotate(520deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.money-bill{animation-duration:1ms!important}}
 </style>
