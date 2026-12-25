@@ -1591,21 +1591,21 @@ document.addEventListener("DOMContentLoaded", () => {
     layer.className = "money-rain-layer";
     layer.setAttribute("aria-hidden", "true");
     document.body.appendChild(layer);
-    const count = 18;
+    const count = 65;
     for (let i = 0; i < count; i++) {
       const bill = document.createElement("div");
       bill.className = "money-bill";
-      bill.innerHTML = '<span class="money-value">١٠٠</span><span class="money-label">جنيه<br>مصري</span><span class="money-seal">✦</span>';
+      bill.innerHTML = '<span class="money-value">$100</span><span class="money-label">UNITED<br>STATES</span><span class="money-seal">✦</span>';
       bill.style.left = (Math.random() * 100) + "vw";
-      bill.style.setProperty("--drift", ((Math.random() - 0.5) * 180) + "px");
-      bill.style.setProperty("--fall-time", (2.1 + Math.random() * 1.15) + "s");
-      bill.style.animationDelay = (Math.random() * 0.48) + "s";
+      bill.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
+      bill.style.setProperty("--fall-time", (2.3 + Math.random() * 1.5) + "s");
+      bill.style.animationDelay = (Math.random() * 0.9) + "s";
       bill.style.transform = "rotate(" + (Math.random() * 80 - 40) + "deg)";
       const scale = 0.72 + Math.random() * 0.58;
       bill.style.scale = String(scale);
       layer.appendChild(bill);
     }
-    setTimeout(() => layer.remove(), 3900);
+    setTimeout(() => layer.remove(), 4900);
   }
 
   function showOvertimeSuccess(hours, type, multiplier) {
@@ -1671,7 +1671,6 @@ document.addEventListener("DOMContentLoaded", () => {
     saveState();
     renderSummaryAndTable();
     rainEgyptianMoney();
-    showOvertimeSuccess(hours, $("shift-type").value, parseFloat($("overtime-rate").value) || 1.5);
 
     $("overtime-hours").value = "1";
     updateEntryPreview();
@@ -2098,14 +2097,14 @@ document.addEventListener("DOMContentLoaded", function() {
   to { opacity: 1; transform: scale(1); }
 }
 
-/* Egyptian pound rain celebration */
+/* Falling mini dollar bills */
 .money-rain-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998;contain:layout paint}
-.money-bill{position:absolute;top:-110px;width:92px;height:43px;border:1.5px solid rgba(31,91,73,.65);border-radius:5px;background:linear-gradient(135deg,#d9e9c9 0%,#f7f0c9 48%,#b8d7bd 100%);box-shadow:0 5px 14px #0003;color:#245d4b;display:flex;align-items:center;justify-content:space-between;padding:4px 7px;font-family:Arial,sans-serif;font-weight:900;animation:moneyFall var(--fall-time) cubic-bezier(.2,.65,.45,1) forwards;will-change:transform,opacity}
-.money-bill:before,.money-bill:after{content:"";position:absolute;inset:4px;border:1px solid rgba(36,93,75,.28);border-radius:3px}
-.money-bill:after{inset:11px 34px;border-radius:50%;background:rgba(255,255,255,.22)}
-.money-bill .money-value{font-size:17px;z-index:1;text-shadow:0 1px #fff8}
-.money-bill .money-label{font-size:8px;line-height:1.2;text-align:center;z-index:1}
-.money-bill .money-seal{font-size:15px;z-index:1}
+.money-bill{position:absolute;top:-55px;width:48px;height:23px;border:1px solid rgba(31,91,73,.75);border-radius:3px;background:linear-gradient(135deg,#d9edcf 0%,#f5f3d5 48%,#b5d5b7 100%);box-shadow:0 3px 8px #0003;color:#245d4b;display:flex;align-items:center;justify-content:space-between;padding:2px 4px;font-family:Arial,sans-serif;font-weight:900;animation:moneyFall var(--fall-time) cubic-bezier(.2,.65,.45,1) forwards;will-change:transform,opacity}
+.money-bill:before,.money-bill:after{content:"";position:absolute;inset:2px;border:1px solid rgba(36,93,75,.28);border-radius:2px}
+.money-bill:after{inset:6px 18px;border-radius:50%;background:rgba(255,255,255,.28)}
+.money-bill .money-value{font-size:10px;z-index:1;text-shadow:0 1px #fff8}
+.money-bill .money-label{font-size:5px;line-height:1.1;text-align:center;z-index:1}
+.money-bill .money-seal{font-size:8px;z-index:1}
 @keyframes moneyFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:1}35%{transform:translate3d(var(--drift),38vh,0) rotate(150deg)}70%{transform:translate3d(calc(var(--drift) * -.45),78vh,0) rotate(300deg)}100%{transform:translate3d(var(--drift),115vh,0) rotate(520deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.money-bill{animation-duration:1ms!important}}
 </style>
