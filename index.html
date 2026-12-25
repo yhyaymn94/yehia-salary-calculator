@@ -181,7 +181,7 @@ html:not(.dark) #yaya-splash{background:radial-gradient(ellipse at center,#e8f3f
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 
       <div class="flex items-center gap-4">
-        <div id="header-avatar-container" class="w-18 h-18 rounded-full border-2 border-sky-400 bg-slate-800 flex items-center justify-center overflow-hidden">
+        <div id="header-avatar-container" class="w-16 h-16 rounded-full border-2 border-sky-400 bg-slate-800 flex items-center justify-center overflow-hidden">
           <span class="text-sky-400 font-bold">YA</span>
         </div>
 
@@ -1869,8 +1869,8 @@ document.addEventListener("DOMContentLoaded", () => {
   animation:welcomeFade 1s ease;
 }
 #welcome-overlay .welcome-avatar {
-  width:150px;
-  height:150px;
+  width:125px;
+  height:125px;
   border-radius:50%;
   border:4px solid #38bdf8;
   object-fit:cover;
@@ -1949,7 +1949,7 @@ document.addEventListener("DOMContentLoaded", function() {
       document.getElementById("welcome-photo").src =
         image ? image.src :
         "data:image/svg+xml," + encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="125" height="125"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="58%" text-anchor="middle" font-size="38" fill="#38bdf8">${(document.getElementById("header-avatar-container")?.textContent || "U").trim()}</text></svg>`
+          `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="58%" text-anchor="middle" font-size="38" fill="#38bdf8">${(document.getElementById("header-avatar-container")?.textContent || "U").trim()}</text></svg>`
         );
 
       overlay.classList.add("active");
