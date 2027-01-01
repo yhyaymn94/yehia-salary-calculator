@@ -106,34 +106,17 @@ html:not(.dark) #app-header .bg-slate-800 *,html:not(.dark) #app-header .bg-slat
 html:not(.dark) #auth-screen{background:radial-gradient(circle at 20% 20%,#bae6fd,transparent 45%),radial-gradient(circle at 80% 80%,#ddd6fe,transparent 45%),#f8fafc!important}
 html:not(.dark) #auth-screen .auth-card{background:rgba(255,255,255,.75)!important;border-color:#cbd5e1!important}
 html:not(.dark) #auth-screen input{background:#fff!important;border-color:#cbd5e1!important}
-/* Neon skin */
-html.dark body{background:#03040c!important}
-html.dark body::before,html.dark body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(40px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-html.dark body::before{top:-30vmax;right:-20vmax;background:radial-gradient(circle,#06b6d455,transparent 65%)}
-html.dark body::after{bottom:-30vmax;left:-20vmax;background:radial-gradient(circle,#d946ef44,transparent 65%);animation-delay:-7s}
-@keyframes drift{to{transform:translate(-12vw,12vh) scale(1.2)}}
+/* Soft background light */
+html.dark body{background:#070b18!important}
+html.dark body::before,html.dark body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);animation:drift 16s ease-in-out infinite alternate}
+html.dark body::before{background:radial-gradient(circle at 75% 25%,#0ea5e966,transparent 32%),radial-gradient(circle at 20% 55%,#6366f155,transparent 30%)}
+html.dark body::after{background:radial-gradient(circle at 60% 80%,#14b8a644,transparent 28%),radial-gradient(circle at 30% 15%,#8b5cf644,transparent 26%);animation-delay:-8s}
+@keyframes drift{to{transform:translate(6%,-5%) scale(1.1)}}
 #app-header{background:transparent!important;border:0!important;box-shadow:none!important}
-#app-header h1{font-size:2.6rem;color:#fff!important;text-shadow:0 0 8px #22d3ee,0 0 30px #22d3ee}
-html:not(.dark) #app-header h1{color:#0c4a6e!important;text-shadow:0 0 18px #38bdf866}
-#header-avatar-container{box-shadow:0 0 0 3px #22d3ee,0 0 28px #22d3ee}
-#app-main .grid:has(>.from-brand-600){gap:18px}
-@media(min-width:1024px){#app-main .grid:has(>.from-brand-600){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-#app-main .grid>.bg-gradient-to-br.from-brand-600{order:-1;grid-column:1/-1;position:relative;isolation:isolate;text-align:center;padding:48px 20px;border-radius:32px!important;background:#080b1d!important;box-shadow:0 0 50px #7c3aed66,inset 0 0 60px #22d3ee22}
-#app-main .grid>.from-brand-600::before{content:"";position:absolute;inset:0;padding:3px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--ring-angle),#22d3ee,#a855f7,#ec4899,#facc15,#22d3ee);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ringSpin 4s linear infinite}
-#app-main #card-net-salary{font-size:clamp(2.6rem,9vw,5rem);line-height:1.35;color:#fff!important;text-shadow:0 0 10px #22d3ee,0 0 40px #a855f7;animation:glow 2.4s ease-in-out infinite alternate}
-@keyframes glow{to{text-shadow:0 0 18px #22d3ee,0 0 70px #ec4899}}
-#app-main .grid>.rounded-2xl:not(.from-brand-600){--c:#22d3ee;text-align:center;min-height:140px;border-radius:24px!important;border:1.5px solid var(--c)!important;background:#0a0f22cc!important;box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 28px color-mix(in srgb,var(--c) 18%,transparent);transition:transform .25s,box-shadow .25s}
-#app-main .grid>.rounded-2xl:not(.from-brand-600):hover{transform:translateY(-6px);box-shadow:0 0 40px var(--c),inset 0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}
-#app-main .grid>.rounded-2xl:not(.from-brand-600) *{color:#e2e8f0!important}
-#app-main .grid>.rounded-2xl:not(.from-brand-600) .text-2xl,#app-main .grid>.rounded-2xl:not(.from-brand-600) .text-3xl{color:var(--c)!important;text-shadow:0 0 14px var(--c)}
-#app-main .grid>.rounded-2xl:nth-child(2){--c:#c084fc!important}
-#app-main .grid>.rounded-2xl:nth-child(3):not(.from-brand-600){--c:#fbbf24!important}
-#app-main .grid>.rounded-2xl:nth-child(4):not(.from-brand-600){--c:#34d399!important}
-html.dark #app-main section{background:#0a0f22b3!important;border:1px solid #22d3ee44!important;border-radius:28px!important;box-shadow:0 0 30px #22d3ee1f}
-#app-main button[type=submit],#close-month-btn{background:linear-gradient(90deg,#06b6d4,#8b5cf6,#ec4899)!important;background-size:200%!important;color:#fff!important;border-radius:16px;box-shadow:0 0 25px #8b5cf688;animation:flow 3s linear infinite alternate}
-@keyframes flow{to{background-position:100% 0}}
-#app-main input:focus,#app-main select:focus{outline:none;box-shadow:0 0 0 2px #22d3ee,0 0 18px #22d3ee88}
-@media(prefers-reduced-motion:reduce){body::before,body::after,#card-net-salary,#app-main button,.from-brand-600::before{animation:none!important}}
+html.dark #app-main .bg-slate-900{background:#ffffff0a!important;border-color:#ffffff14!important;box-shadow:none!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#app-main .rounded-2xl,#app-main section{border-radius:22px!important}
+#app-main .bg-gradient-to-br.from-brand-600,html:not(.dark) #app-main .bg-gradient-to-br.from-brand-600{background:linear-gradient(135deg,#1d4ed8cc,#3730a3cc)!important;box-shadow:none}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
 </style>
   <meta name="google-site-verification" content="yiYPAgZE-huV8C8sBIvR7XCxwMpDD1c0wY2FhG--QYw" />
 <style>
