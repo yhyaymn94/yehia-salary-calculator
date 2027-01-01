@@ -234,10 +234,11 @@ html.dark #app-main .bg-slate-900{background:#ffffff0a!important;border-color:#f
 
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
-            <i class="fa-solid fa-calculator text-sky-400"></i
+            <i class="fa-solid fa-calculator text-sky-400"></i>
+            Over Shift
           </h1>
           <div class="text-xs text-slate-300 mt-1">
-         <span class="text-sky-300 font-bold">Yehia Ayman</span>
+            تطوير وتصميم: <span class="text-sky-300 font-bold">Yehia Ayman</span>
           </div>
         </div>
       </div>
@@ -1635,25 +1636,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function rainEgyptianMoney() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const layer = document.createElement("div");
-    layer.className = "money-rain-layer";
-    layer.setAttribute("aria-hidden", "true");
-    document.body.appendChild(layer);
-    const count = 65;
-    for (let i = 0; i < count; i++) {
-      const bill = document.createElement("div");
-      bill.className = "money-bill";
-      bill.innerHTML = '<span class="money-value">$100</span><span class="money-label">UNITED<br>STATES</span><span class="money-seal">✦</span>';
-      bill.style.left = (Math.random() * 100) + "vw";
-      bill.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
-      bill.style.setProperty("--fall-time", (2.3 + Math.random() * 1.5) + "s");
-      bill.style.animationDelay = (Math.random() * 0.9) + "s";
-      bill.style.transform = "rotate(" + (Math.random() * 80 - 40) + "deg)";
-      const scale = 0.72 + Math.random() * 0.58;
-      bill.style.scale = String(scale);
-      layer.appendChild(bill);
+    for (let i = 0; i < 16; i++) {
+      const coin = document.createElement("span");
+      coin.textContent = "ج.م";
+      const size = 26 + Math.random() * 16;
+      coin.style.cssText = `position:fixed;bottom:-50px;left:${5 + Math.random() * 90}%;width:${size}px;height:${size}px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 ${size * .34}px Cairo,sans-serif;color:#713f12;background:radial-gradient(circle at 30% 30%,#fef9c3,#facc15 55%,#ca8a04);box-shadow:0 0 14px #facc1588;pointer-events:none;z-index:9998`;
+      document.body.appendChild(coin);
+      coin.animate([
+        { transform: "translateY(0) rotateY(0)", opacity: 0 },
+        { opacity: 1, offset: .1 },
+        { opacity: 1, offset: .75 },
+        { transform: `translateY(-${45 + Math.random() * 40}vh) rotateY(360deg)`, opacity: 0 }
+      ], { duration: 1500 + Math.random() * 700, delay: Math.random() * 350, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" })
+        .onfinish = () => coin.remove();
     }
-    setTimeout(() => layer.remove(), 4900);
   }
 
   function showOvertimeSuccess(hours, type, multiplier) {
@@ -1921,7 +1917,6 @@ document.addEventListener("DOMContentLoaded", () => {
   <div>
     <div class="wl-ring"><img id="welcome-photo" alt=""></div>
     <div id="welcome-user"></div>
-    <div class="wl-sub">أهلاً بيك في Over Shift ⚡</div>
     <div class="wl-bar"><span></span></div>
   </div>
 </div>
