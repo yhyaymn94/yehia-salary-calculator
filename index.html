@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Over Shift | Yehia Ayman</title>
-<meta name="description" content="Over Shift – أداة ذكية لحساب المرتبات وساعات العمل الإضافية والخصومات والشيفتات بسهولة.">
+<title>Over Shift - اوفر شيفت</title>
+<meta name="description" content="Over Shift - اوفر شيفت: أداة ذكية لحساب المرتبات وساعات العمل الإضافية والخصومات والشيفتات بسهولة.">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -69,7 +69,6 @@ html:not(.dark) #auth-screen label,html:not(.dark) #auth-screen p{color:#52647b!
 html:not(.dark) #auth-screen input{background:#f8fafc!important;color:#172033!important;border-color:#d5dfeb!important}
 html:not(.dark) #auth-screen .bg-slate-800{background:#edf3fa!important}
 html:not(.dark) #header-avatar-container{background:#e0f2fe!important}
-html:not(.dark) #yaya-splash{background:radial-gradient(ellipse at center,#e8f3ff 0%,#f8fbff 70%,#fff 100%)}
 </style>
   <meta name="google-site-verification" content="yiYPAgZE-huV8C8sBIvR7XCxwMpDD1c0wY2FhG--QYw" />
 <style>
@@ -822,6 +821,8 @@ document.addEventListener("DOMContentLoaded", () => {
       showAuth("login");
       throw err;
     }
+
+    showWelcome($("signed-in-name").textContent.replace("أهلاً،","").trim(), userAvatar, accountInitials);
 
     initDatePicker();
     updateEgyptTime();
@@ -1848,255 +1849,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 </script>
-<!-- WELCOME SCREEN ADD-ON -->
+<!-- WELCOME INTRO -->
 <style>
-#welcome-overlay {
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:radial-gradient(circle at center,#172554,#020617);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-family:'Cairo',sans-serif;
-  padding:20px;
-}
-#welcome-overlay.active {
-  display:flex;
-}
-#welcome-overlay .welcome-content {
-  animation:welcomeFade 1s ease;
-}
-#welcome-overlay .welcome-avatar {
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  border:4px solid #38bdf8;
-  object-fit:cover;
-  margin:25px auto;
-  box-shadow:0 0 35px #0284c755;
-}
-#welcome-overlay .welcome-title {
-  color:white;
-  font-size:34px;
-  font-weight:900;
-}
-#welcome-overlay .welcome-name {
-  color:#38bdf8;
-  font-size:23px;
-  font-weight:800;
-  margin-top:12px;
-}
-#welcome-overlay .welcome-subtitle {
-  color:#94a3b8;
-  margin-top:12px;
-  font-size:14px;
-}
-@keyframes welcomeFade {
-  from {opacity:0;transform:translateY(20px)}
-  to {opacity:1;transform:translateY(0)}
-}
+#welcome-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'Cairo',sans-serif;background:radial-gradient(circle at 50% 40%,#123a6b,#050817 70%);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#welcome-overlay.active{opacity:1;visibility:visible}
+.wl-ring{position:relative;width:180px;height:180px;margin:0 auto 28px;border-radius:50%}
+.wl-ring:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#38bdf8,#facc15,#818cf8,#38bdf8)}
+.wl-ring img{position:absolute;inset:5px;width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #050817;box-sizing:border-box}
+#welcome-user{color:#fff;font-size:30px;font-weight:900}
+.wl-sub{color:#38bdf8;font-size:16px;font-weight:700;margin-top:8px}
+.wl-bar{width:160px;height:4px;margin:30px auto 0;border-radius:9px;background:#1e293b;overflow:hidden}
+.wl-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#facc15)}
+.active .wl-ring{animation:wlPop .8s cubic-bezier(.2,1.4,.4,1) both}
+.active .wl-ring:before{animation:wlSpin 2s linear infinite}
+.active #welcome-user{animation:wlUp .6s .3s both}
+.active .wl-sub{animation:wlUp .6s .5s both}
+.active .wl-bar span{animation:wlFill 2.2s ease forwards}
+@keyframes wlPop{from{transform:scale(.3);opacity:0}}
+@keyframes wlSpin{to{transform:rotate(360deg)}}
+@keyframes wlUp{from{transform:translateY(20px);opacity:0}}
+@keyframes wlFill{to{width:100%}}
 </style>
-
 <div id="welcome-overlay">
-  <div class="welcome-content">
-    <div class="welcome-title">WELCOME BACK</div>
-    <img id="welcome-photo"
-      class="welcome-avatar"
-      alt="Profile">
-    <div id="welcome-user" class="welcome-name">
-      Welcome!
-    </div>
-    <div class="welcome-subtitle">
-      سعيد بعودتك إلى Over Shift ⚡
-    </div>
-    <div style="color:#38bdf8;margin-top:25px;font-size:13px">
-      Preparing your dashboard...
-    </div>
+  <div>
+    <div class="wl-ring"><img id="welcome-photo" alt=""></div>
+    <div id="welcome-user"></div>
+    <div class="wl-sub">أهلاً بيك في Over Shift ⚡</div>
+    <div class="wl-bar"><span></span></div>
   </div>
 </div>
-
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-
+function showWelcome(name, photo, initials) {
   const overlay = document.getElementById("welcome-overlay");
-  const auth = document.getElementById("auth-screen");
-
-  let welcomeTimer = null;
-  let wasLoggedIn = false;
-
-  const observer = new MutationObserver(function() {
-
-    if (!auth) return;
-
-    const loggedIn = auth.classList.contains("hidden");
-
-    if (loggedIn && !wasLoggedIn) {
-
-      wasLoggedIn = true;
-
-      clearTimeout(welcomeTimer);
-
-      const name = document.getElementById("signed-in-name");
-      const avatar = document.getElementById("header-avatar-container");
-
-      document.getElementById("welcome-user").textContent =
-        name ? name.textContent.replace("أهلاً،","").trim() : "Welcome!";
-
-      const image = avatar ? avatar.querySelector("img") : null;
-
-      document.getElementById("welcome-photo").src =
-        image ? image.src :
-        "data:image/svg+xml," + encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="58%" text-anchor="middle" font-size="38" fill="#38bdf8">${(document.getElementById("header-avatar-container")?.textContent || "U").trim()}</text></svg>`
-        );
-
-      overlay.classList.add("active");
-
-      document.getElementById("account-bar").classList.add("hidden");
-      document.getElementById("app-header").classList.add("hidden");
-      document.getElementById("app-main").classList.add("hidden");
-      document.getElementById("app-footer").classList.add("hidden");
-
-      welcomeTimer = setTimeout(function() {
-
-        overlay.classList.remove("active");
-
-        document.getElementById("account-bar").classList.remove("hidden");
-        document.getElementById("app-header").classList.remove("hidden");
-        document.getElementById("app-main").classList.remove("hidden");
-        document.getElementById("app-footer").classList.remove("hidden");
-
-      }, 2000);
-
-    }
-
-    if (!loggedIn) {
-
-      wasLoggedIn = false;
-      clearTimeout(welcomeTimer);
-      overlay.classList.remove("active");
-
-    }
-
-  });
-
-  observer.observe(auth, {
-    attributes:true,
-    attributeFilter:["class"]
-  });
-
-});
-
+  const safe = String(initials).replace(/[<>&]/g, "");
+  document.getElementById("welcome-user").textContent = name;
+  document.getElementById("welcome-photo").src = photo || "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170"><rect width="100%" height="100%" fill="#1e293b"/><text x="50%" y="62%" text-anchor="middle" font-size="58" fill="#38bdf8">${safe}</text></svg>`);
+  overlay.classList.add("active");
+  clearTimeout(overlay.timer);
+  overlay.timer = setTimeout(() => overlay.classList.remove("active"), 2500);
+}
 </script>
-  
-<!-- YAYA SPLASH SCREEN -->
-<div id="yaya-splash">
-  <div class="yaya-content">
-    <div class="yaya-brand">
-      <span class="yaya-bolt">⚡</span>
-      <span class="yaya-logo">YAYA</span>
-    </div>
-
-    <div class="yaya-subtitle">OVER SHIFT</div>
-    <div class="yaya-name">YEHIA AYMAN</div>
-
-    <div class="yaya-loader">
-      <span></span>
-    </div>
-  </div>
-</div>
 
 <style>
-#yaya-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 9999999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at center, #111b35 0%, #080d20 65%, #050817 100%);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .7s ease, visibility .7s ease;
-}
-
-#yaya-splash.hide {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.yaya-content {
-  text-align: center;
-  animation: yayaEnter 1s ease both;
-}
-
-.yaya-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.yaya-logo {
-  font-size: clamp(55px, 15vw, 85px);
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: #38bdf8;
-  text-shadow: 0 0 25px #0ea5e955;
-}
-
-.yaya-bolt {
-  color: #facc15;
-  font-size: 55px;
-  filter: drop-shadow(0 0 12px #facc1566);
-}
-
-.yaya-subtitle {
-  color: #38bdf8;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 7px;
-  margin-top: 8px;
-}
-
-.yaya-name {
-  color: #94a3b8;
-  font-size: 12px;
-  letter-spacing: 5px;
-  margin-top: 13px;
-}
-
-.yaya-loader {
-  width: 110px;
-  height: 3px;
-  background: #26334d;
-  border-radius: 10px;
-  margin: 35px auto 0;
-  overflow: hidden;
-}
-
-.yaya-loader span {
-  display: block;
-  width: 40%;
-  height: 100%;
-  background: #0ea5e9;
-  border-radius: 10px;
-  animation: yayaLoading 1.2s infinite ease-in-out;
-}
-
-@keyframes yayaLoading {
-  from { transform: translateX(-110px); }
-  to { transform: translateX(110px); }
-}
-
-@keyframes yayaEnter {
-  from { opacity: 0; transform: scale(.88); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 /* Falling mini dollar bills */
 .money-rain-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998;contain:layout paint}
 .money-bill{position:absolute;top:-68px;width:62px;height:30px;border:1px solid rgba(31,91,73,.75);border-radius:3px;background:linear-gradient(135deg,#d9edcf 0%,#f5f3d5 48%,#b5d5b7 100%);box-shadow:0 3px 8px #0003;color:#245d4b;display:flex;align-items:center;justify-content:space-between;padding:2px 4px;font-family:Arial,sans-serif;font-weight:900;animation:moneyFall var(--fall-time) cubic-bezier(.2,.65,.45,1) forwards;will-change:transform,opacity}
@@ -2108,20 +1903,6 @@ document.addEventListener("DOMContentLoaded", function() {
 @keyframes moneyFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:1}35%{transform:translate3d(var(--drift),38vh,0) rotate(150deg)}70%{transform:translate3d(calc(var(--drift) * -.45),78vh,0) rotate(300deg)}100%{transform:translate3d(var(--drift),115vh,0) rotate(520deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.money-bill{animation-duration:1ms!important}}
 </style>
-
-<script>
-window.addEventListener("load", function () {
-  setTimeout(function () {
-    const splash = document.getElementById("yaya-splash");
-    if (splash) {
-      splash.classList.add("hide");
-      setTimeout(function () {
-        splash.remove();
-      }, 750);
-    }
-  }, 2200);
-});
-</script>
 
 </body>
 </html>
