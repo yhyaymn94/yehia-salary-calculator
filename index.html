@@ -84,6 +84,54 @@ html:not(.dark) #app-main .text-rose-300,html:not(.dark) #app-main .text-rose-40
 html:not(.dark) #app-header .bg-slate-800,html:not(.dark) #app-header .bg-slate-900{background:#fff!important;border:1px solid #cbd5e1!important;color:#0f172a!important}
 html:not(.dark) #app-header .bg-slate-800 *,html:not(.dark) #app-header .bg-slate-900 *{color:#0f3a5f!important}
 
+/* Moving light around the login card */
+@property --ring-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.auth-card::before,.auth-card::after{content:"";position:absolute;inset:-2px;padding:3px;border-radius:inherit;pointer-events:none;
+ background:conic-gradient(from var(--ring-angle),transparent 0 55%,#38bdf8 75%,#818cf8 88%,#facc15 97%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:ringSpin 3s linear infinite}
+.auth-card::after{filter:blur(9px);opacity:.8}
+@keyframes ringSpin{to{--ring-angle:360deg}}
+/* Glass login skin */
+#auth-screen{overflow:auto;background:radial-gradient(circle at 20% 20%,#0ea5e955,transparent 40%),radial-gradient(circle at 80% 80%,#7c3aed55,transparent 40%),#050817!important}
+#auth-screen .auth-card{background:rgba(15,23,42,.65)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:#ffffff1f!important;border-radius:32px;box-shadow:0 30px 80px #0008}
+#auth-screen .text-4xl{background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#auth-screen input{background:#ffffff0d!important;border:1px solid #ffffff1f!important;border-radius:16px!important;transition:border-color .25s,box-shadow .25s}
+#auth-screen input:focus{outline:none;border-color:#38bdf8!important;box-shadow:0 0 0 4px #38bdf833}
+#auth-screen button[type=submit]{background:linear-gradient(90deg,#0284c7,#7c3aed)!important;color:#fff!important;border-radius:16px;box-shadow:0 10px 30px #0284c755;transition:transform .2s}
+#auth-screen button[type=submit]:hover{transform:translateY(-2px)}
+#auth-screen button[type=submit]:active{transform:scale(.98)}
+#show-login,#show-signup{border-radius:999px!important}
+#show-login.bg-sky-600,#show-signup.bg-sky-600{background:linear-gradient(90deg,#0284c7,#7c3aed)!important}
+html:not(.dark) #auth-screen{background:radial-gradient(circle at 20% 20%,#bae6fd,transparent 45%),radial-gradient(circle at 80% 80%,#ddd6fe,transparent 45%),#f8fafc!important}
+html:not(.dark) #auth-screen .auth-card{background:rgba(255,255,255,.75)!important;border-color:#cbd5e1!important}
+html:not(.dark) #auth-screen input{background:#fff!important;border-color:#cbd5e1!important}
+/* Dashboard skin */
+html.dark body{background:radial-gradient(circle at 15% 0%,#0c4a6e55,transparent 40%),radial-gradient(circle at 90% 30%,#4c1d9555,transparent 40%),#060a18!important;background-attachment:fixed!important}
+#app-header{background:transparent!important;border:0!important;box-shadow:none!important}
+#app-main section,#app-main .rounded-2xl{border-radius:24px!important}
+#app-main .rounded-2xl{transition:transform .2s,box-shadow .2s}
+#app-main .grid>.rounded-2xl:hover{transform:translateY(-4px);box-shadow:0 16px 40px #0284c733}
+html.dark #app-main .bg-slate-900{background:#0f172ab3!important;border-color:#ffffff14!important}
+#app-main .grid>.rounded-2xl:not(.bg-gradient-to-br){border-top:4px solid #38bdf8!important}
+#app-main .grid>.rounded-2xl:nth-child(3):not(.bg-gradient-to-br){border-top-color:#f59e0b!important}
+#app-main .grid>.rounded-2xl:nth-child(4):not(.bg-gradient-to-br){border-top-color:#10b981!important}
+#app-main .bg-gradient-to-br.from-brand-600,html:not(.dark) #app-main .bg-gradient-to-br.from-brand-600{background:linear-gradient(135deg,#0284c7,#7c3aed)!important;box-shadow:0 14px 40px #6d28d955}
+#card-net-salary{font-size:2.25rem}
+#app-main button[type=submit]{background:linear-gradient(90deg,#0284c7,#7c3aed)!important;color:#fff!important;border-radius:16px}
+#app-main input,#app-main select{border-radius:14px!important}
+/* Bold layout */
+#app-main .grid>.bg-gradient-to-br.from-brand-600{order:-1;grid-column:1/-1;text-align:center;padding:44px 20px;position:relative;overflow:hidden}
+#app-main .grid>.bg-gradient-to-br.from-brand-600::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#ffffff1a;top:-170px;left:-80px}
+#app-main #card-net-salary{font-size:clamp(2.6rem,9vw,5rem);line-height:1.3}
+#app-main .grid>.rounded-2xl:not(.bg-gradient-to-br){border:0!important;text-align:center;min-height:140px}
+#app-main .grid>.rounded-2xl:not(.bg-gradient-to-br) *{color:#fff!important}
+#app-main .grid>.rounded-2xl:nth-child(1){background:linear-gradient(145deg,#2563eb,#1e3a8a)!important}
+#app-main .grid>.rounded-2xl:nth-child(2){background:linear-gradient(145deg,#7c3aed,#4c1d95)!important}
+#app-main .grid>.rounded-2xl:nth-child(3):not(.bg-gradient-to-br){background:linear-gradient(145deg,#d97706,#92400e)!important}
+#app-main .grid>.rounded-2xl:nth-child(4):not(.bg-gradient-to-br){background:linear-gradient(145deg,#059669,#065f46)!important}
+@media(min-width:1024px){#app-main .grid:has(>.from-brand-600){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+#app-header h1{font-size:2.4rem;background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 </style>
   <meta name="google-site-verification" content="yiYPAgZE-huV8C8sBIvR7XCxwMpDD1c0wY2FhG--QYw" />
 <style>
@@ -112,7 +160,7 @@ html:not(.dark) #app-header .bg-slate-800 *,html:not(.dark) #app-header .bg-slat
 
 <!-- شاشة الحساب -->
 <div id="auth-screen" class="fixed inset-0 z-50 auth-bg flex items-center justify-center p-4">
-  <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+  <div class="auth-card relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
     <div class="text-center mb-6">
       <div class="text-4xl font-black text-sky-400">OverShift ⚡</div>
       <p class="text-slate-400 text-sm mt-2">سجّل دخولك للوصول إلى لوحة التحكم الخاصة بك</p>
